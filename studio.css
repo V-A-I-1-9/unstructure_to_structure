@@ -1,0 +1,25 @@
+.stMainBlockContainer {max-width:76rem;padding:3.6rem clamp(1rem,4vw,4rem) 2rem}
+.stMain {background:#f1f2eb}
+.studio-brand {display:flex;align-items:center;gap:.65rem;font:650 .95rem system-ui,sans-serif;color:#253f35;letter-spacing:-.035em;padding-bottom:.8rem;border-bottom:1px solid #cdd3c7}
+.studio-mark {display:inline-grid;place-items:center;background:#244b3b;color:#e7f5bc;border-radius:7px;width:1.85rem;height:1.85rem;font:700 1.65rem/1 monospace;transform:rotate(-5deg)}
+.stMain h1 {font:normal clamp(2.6rem,5vw,4.3rem)/1.05 Georgia,serif;letter-spacing:-.065em;color:#213e32;padding:.3rem 0}
+.stMain h2 {font:normal 1.7rem/1.2 Georgia,serif;letter-spacing:-.045em;padding:.1rem 0}
+.st-key-source_panel,.st-key-result_panel {padding:clamp(1rem,2vw,1.6rem);border:1px solid #cdd3c7;border-radius:15px;box-shadow:0 4px 13px #26372408}
+.st-key-source_panel {background:#fffefa}
+.st-key-result_panel {background:#f8faf4}
+.st-key-source_panel textarea {font: .95rem/1.65 ui-monospace,monospace;background:#fbfbf7}
+.st-key-source_panel [data-baseweb="textarea"] {border:1px solid #c3cbbd;border-radius:8px}
+.st-key-source_panel [data-baseweb="textarea"]:focus-within {outline:2px solid #33684e}
+.st-key-source_panel button,.st-key-result_panel button {transition:background-color .16s,box-shadow .16s}
+.studio-document,.studio-example {background:#fffefa;border:1px solid #d9dfd1;border-left:3px solid #94a575;border-radius:3px 9px 9px 3px;padding:1.15rem 1.35rem;color:#304137;overflow-wrap:anywhere}
+.studio-document section+section {margin-top:1.1rem;padding-top:.9rem;border-top:1px solid #e1e5da}
+.studio-document h4,.studio-example h4 {font:normal 1.3rem/1.3 Georgia,serif;margin:0 0 .5rem;padding:0}
+.studio-document ul {margin:0;padding-left:1.25rem}
+.studio-document li+li {margin-top:.3rem}
+.studio-document small {font-size:.77rem;color:#496047}
+.studio-example small {display:block;font:600 .73rem/1.5 system-ui;color:#53694e;margin-bottom:.8rem}
+.studio-example p {margin:0;line-height:1.6}
+.st-key-output_body {animation:studio-arrive .25s ease-out}
+@keyframes studio-arrive {from {opacity:.65;transform:translateY(4px)} to {opacity:1;transform:none}}
+@media(max-width:640px){.stMainBlockContainer{padding-top:3.4rem}.studio-document,.studio-example{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.st-key-output_body{animation:none}.st-key-source_panel button,.st-key-result_panel button{transition:none}}

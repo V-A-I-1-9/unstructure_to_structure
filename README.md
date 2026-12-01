@@ -1,122 +1,34 @@
-# Unstruct2Struct 🧠  
-### Turn Messy Text into Clear, Actionable Structure
+# Unstruct2Struct
 
-Unstruct2Struct is a lightweight AI-powered utility that converts unstructured,
-messy human text into clean, structured, and actionable outputs.
+A Streamlit workspace by Vaibhav MS for turning rough notes, requirements and Python source into reusable documents. [Hosted app](https://unstruct2struct.streamlit.app/)
 
-It is designed for students, developers, and early professionals who want
-clarity, direction, and execution-ready information — fast.
+| Transformation | Processing | Result |
+| --- | --- | --- |
+| Organize notes | Local | Original points grouped by existing headings |
+| Format Python | Local (Ruff) | Reformatted source with a downloadable Python file |
+| Python outline | Local | Imports and qualified definitions with line numbers |
+| Action plan | Groq | Goal, steps, deliverables and estimated time |
+| Project blueprint | Groq | Audience, proposed solution, features, stack and MVP |
+| Requirements checklist | Groq | Tasks and completion status |
+| AI summary | Groq | Titled sections with supporting points |
 
----
+Local modes run on the Streamlit server without a model request. Python source is parsed and never executed. AI modes send the submitted source to Groq and validate the response against the selected schema. Changing export format or downloading the last result uses no model calls. The last result is held in the Streamlit session.
 
-## 🚀 Live Application
-👉 https://unstruct2struct.streamlit.app
+## Run locally
 
----
+Use Python 3.11 or newer. From this directory:
 
-## 🎯 Why Unstruct2Struct?
-
-People often struggle with:
-- Vague project ideas
-- Messy notes and thoughts
-- Unclear requirements
-- Confusing instructions
-
-Unstruct2Struct helps you move from **confusion → clarity → execution**.
-
-This is not a chatbot.  
-It is a **thinking utility**.
-
----
-
-## ✨ Core Features
-
-### 1️⃣ Messy Text → Action Plan
-Convert vague ideas into:
-- Clear goal
-- Step-by-step execution plan
-- Deliverables
-- Time estimate
-
----
-
-### 2️⃣ Problem Statement → Project Blueprint
-Turn a rough idea into:
-- Problem summary
-- Target users
-- Core features
-- Tech stack
-- MVP scope
-
----
-
-### 3️⃣ Requirements → Checklist Generator
-Transform requirements into:
-- Structured checklist
-- Execution-ready tasks
-- Submission clarity
-
----
-
-### 4️⃣ Text → Multiple Output Formats
-Convert the same input into:
-- JSON
-- Bullet points
-- Markdown
-
-Perfect for documentation and reports.
-
----
-
-## 🧠 How It Works
-
-1. User provides unstructured text
-2. AI understands intent and context
-3. Prompt-engineered logic enforces structure
-4. Output is normalized and formatted
-5. User receives clean, usable results
-
-The system uses **deterministic LLM outputs** with strict formatting rules.
-
----
-
-## 🛠 Tech Stack
-
-- Python
-- Streamlit (Frontend)
-- Groq LLM API
-- Prompt Engineering
-- JSON-based output contracts
-
----
-
-## 📂 Project Structure
-
-unstruct2struct/
-│
-├── app.py # Streamlit UI
-├── llm_client.py # Groq API client
-├── prompts.py # System prompts
-├── transformers.py # Core transformation logic
-├── formatter.py # Output formatting
-├── schemas.py # Output contracts
-├── utils.py # Helpers & normalization
-├── requirements.txt
-├── README.md
-└── .gitignore
-
----
-
-## Run Locally
-
-pip install -r requirements.txt
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 streamlit run app.py
+```
 
-## Add your API key in
+For AI modes, configure `GROQ_API_KEY` in the environment, in an untracked `.streamlit/secrets.toml`, or in the hosted app's Streamlit Secrets. Local modes work without credentials.
 
-.streamlit/secrets.toml
-GROQ_API_KEY = "your_api_key_here"
+## Verify
 
-## Author
-
-Vaibhav MS
+```sh
+python -m unittest discover -s tests
+```

@@ -1,12 +1,7 @@
-# Python cache
 __pycache__/
 *.pyc
-
-# Streamlit secrets
-.streamlit/
-
-# Environment files
+.streamlit/*
+!.streamlit/config.toml
 .env
-
-# OS files
+.venv/
 .DS_Store

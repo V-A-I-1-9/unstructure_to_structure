@@ -1,36 +1,49 @@
-"""
-This file defines the expected output schemas
-for each transformation.
-
-These schemas act as contracts between the LLM
-and the application.
-"""
+from pydantic import BaseModel, ConfigDict
 
 
-ACTION_PLAN_SCHEMA = {
-    "goal": "string",
-    "steps": ["string"],
-    "deliverables": ["string"],
-    "estimated_time": "string"
-}
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
 
 
-PROJECT_BLUEPRINT_SCHEMA = {
-    "problem_summary": "string",
-    "target_users": ["string"],
-    "proposed_solution": "string",
-    "core_features": ["string"],
-    "tech_stack": ["string"],
-    "mvp_scope": "string"
-}
+class ActionPlan(Contract):
+    goal: str
+    steps: list[str]
+    deliverables: list[str]
+    estimated_time: str
 
 
-CHECKLIST_SCHEMA = {
-    "task_category": "string",
-    "checklist": [
-        {
-            "item": "string",
-            "status": "string"
-        }
-    ]
+class Blueprint(Contract):
+    problem_summary: str
+    target_users: list[str]
+    proposed_solution: str
+    core_features: list[str]
+    tech_stack: list[str]
+    mvp_scope: str
+
+
+class Task(Contract):
+    item: str
+    status: str
+
+
+class Checklist(Contract):
+    task_category: str
+    checklist: list[Task]
+
+
+class FormattedNotes(Contract):
+    title: str
+    sections: list["Section"]
+
+
+class Section(Contract):
+    heading: str
+    points: list[str]
+
+
+CONTRACTS = {
+    "Action plan": ActionPlan,
+    "Project blueprint": Blueprint,
+    "Requirements checklist": Checklist,
+    "AI summary": FormattedNotes,
 }

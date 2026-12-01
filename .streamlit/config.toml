@@ -1,0 +1,9 @@
+[theme]
+base = "light"
+primaryColor = "#265B48"
+backgroundColor = "#F8F8F4"
+secondaryBackgroundColor = "#EEF1EA"
+textColor = "#23322B"
+
+[client]
+showSidebarNavigation = false
