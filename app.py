@@ -6,7 +6,8 @@ import streamlit as st
 from formatter import FORMATS, render
 from mode_guide import EXAMPLES, HINTS, SAMPLE_OUTPUT
 from schemas import CONTRACTS
-from studio_ui import apply_style, document_html, masthead
+from studio_navigation import masthead
+from studio_ui import apply_style, document_html
 from transformers import LIMIT, MODES, transform
 
 st.set_page_config(

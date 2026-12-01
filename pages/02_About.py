@@ -2,7 +2,8 @@ import streamlit as st
 
 from mode_guide import EXAMPLES, HINTS, SAMPLE_OUTPUT
 from schemas import CONTRACTS
-from studio_ui import apply_style, masthead
+from studio_navigation import masthead
+from studio_ui import apply_style
 from transformers import MODES
 
 st.set_page_config(page_title="About · Unstruct2Struct", page_icon="✳")
